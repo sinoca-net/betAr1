@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betar | Entretenimiento Online</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '785338997970008');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=785338997970008&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green:       #16A34A;
+      --green-dark:  #14532D;
+      --green-light: #4ADE80;
+      --green-neon:  #00FF87;
+      --black:       #060A06;
+      --dark:        #0D150D;
+      --dark2:       #162116;
+      --white:       #FFFFFF;
+      --gray:        #8A9E8A;
+      --wa:          #25D366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    /* ── PARTÍCULAS ── */
+    .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute; border-radius: 50%;
+      background: var(--green-neon);
+      opacity: 0; animation: float-up linear infinite;
+    }
+    .particle:nth-child(1)  { left: 8%;  width: 3px; height: 3px; animation-duration: 7s;  animation-delay: 0s; }
+    .particle:nth-child(2)  { left: 22%; width: 5px; height: 5px; animation-duration: 9s;  animation-delay: 1s; }
+    .particle:nth-child(3)  { left: 38%; width: 4px; height: 4px; animation-duration: 6s;  animation-delay: 2.5s; }
+    .particle:nth-child(4)  { left: 55%; width: 3px; height: 3px; animation-duration: 8s;  animation-delay: 0.7s; }
+    .particle:nth-child(5)  { left: 70%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: 1.8s; }
+    .particle:nth-child(6)  { left: 85%; width: 4px; height: 4px; animation-duration: 7s;  animation-delay: 3.2s; }
+    .particle:nth-child(7)  { left: 48%; width: 3px; height: 3px; animation-duration: 8s;  animation-delay: 4s; }
+    .particle:nth-child(8)  { left: 15%; width: 5px; height: 5px; animation-duration: 6s;  animation-delay: 2s; }
+    .particle:nth-child(9)  { left: 62%; width: 3px; height: 3px; animation-duration: 9s;  animation-delay: 0.5s; }
+    .particle:nth-child(10) { left: 30%; width: 4px; height: 4px; animation-duration: 7s;  animation-delay: 1.3s; }
+    @keyframes float-up {
+      0%   { bottom: -10px; opacity: 0; transform: translateX(0) scale(1); }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.3; }
+      100% { bottom: 100%; opacity: 0; transform: translateX(15px) scale(0.4); }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 48px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(0,255,135,0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(22,163,74,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── BADGE ── */
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,255,135,0.08);
+      border: 1px solid rgba(0,255,135,0.35);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-neon);
+      margin-bottom: 22px;
+      animation: fade-in 0.5s ease both;
+    }
+    .badge-live .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-neon);
+      box-shadow: 0 0 6px var(--green-neon);
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── LOGO ── */
+    .hero-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 26vw, 140px);
+      line-height: 0.88;
+      letter-spacing: 6px;
+      background: linear-gradient(160deg, #CCFCD6 0%, var(--green-neon) 35%, var(--green) 70%, var(--green-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fade-in 0.6s ease 0.1s both;
+      filter: drop-shadow(0 0 28px rgba(0,255,135,0.22));
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 6px;
+      margin-bottom: 30px;
+      animation: fade-in 0.6s ease 0.2s both;
+    }
+
+    /* ── BONO CARD ── */
+    .bono-card {
+      background: linear-gradient(135deg, #051205 0%, #0A1F0A 55%, #051205 100%);
+      border: 1.5px solid var(--green);
+      border-radius: 22px;
+      padding: 26px 30px 22px;
+      width: 100%;
+      max-width: 400px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      animation: fade-in 0.6s ease 0.3s both;
+      box-shadow: 0 0 48px rgba(0,255,135,0.12), 0 0 0 1px rgba(0,255,135,0.05), inset 0 1px 0 rgba(0,255,135,0.15);
+    }
+    .bono-card::after {
+      content: '';
+      position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(transparent 0deg, rgba(0,255,135,0.06) 60deg, transparent 120deg);
+      animation: rotate-glow 10s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotate-glow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .bono-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-light);
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+    .bono-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 17vw, 80px);
+      line-height: 1;
+      letter-spacing: 2px;
+      background: linear-gradient(160deg, #CCFCD6 0%, var(--green-neon) 50%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .bono-monto {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(22px, 7vw, 32px);
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.9);
+      margin-top: 2px;
+    }
+    .bono-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .bono-emoji {
+      position: absolute;
+      top: 18px; right: 20px;
+      font-size: 34px;
+      animation: bounce 2.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50%       { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .social-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,255,135,0.07);
+      border: 1px solid rgba(0,255,135,0.18);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 16px;
+      animation: fade-in 0.5s ease 0.08s both;
+    }
+
+    /* ── URGENCY BAR ── */
+    .urgency-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(90deg, rgba(0,255,135,0.07), rgba(0,255,135,0.15), rgba(0,255,135,0.07));
+      border: 1px solid rgba(0,255,135,0.35);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      animation: fade-in 0.6s ease 0.25s both;
+    }
+    .urgency-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-light);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .urgency-timer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .timer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(0,255,135,0.2);
+      border-radius: 8px;
+      padding: 4px 8px;
+      min-width: 44px;
+    }
+    .timer-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: var(--green-neon);
+      text-shadow: 0 0 12px rgba(0,255,135,0.5);
+    }
+    .timer-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 1px;
+    }
+    .timer-sep {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--green-neon);
+      opacity: 0.6;
+      animation: blink-sep 1s step-end infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes blink-sep {
+      0%, 100% { opacity: 0.6; }
+      50%       { opacity: 0.1; }
+    }
+
+    /* ── CTA ── */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #1DB954 0%, var(--wa) 100%);
+      color: #fff;
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 18px 30px;
+      border-radius: 100px;
+      text-decoration: none;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.38), 0 2px 8px rgba(0,0,0,0.5);
+      animation: fade-in 0.6s ease 0.4s both, pulse-btn 2.5s ease-in-out 1.5s infinite;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute; top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      animation: shimmer 2.8s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%        { left: -100%; }
+      50%, 100% { left: 150%; }
+    }
+    @keyframes pulse-btn {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.38), 0 2px 8px rgba(0,0,0,0.5); }
+      50%       { box-shadow: 0 8px 52px rgba(37,211,102,0.62), 0 2px 8px rgba(0,0,0,0.5); }
+    }
+    .cta-btn:active { transform: scale(0.97); }
+    .cta-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .cta-sub {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 10px;
+      animation: fade-in 0.6s ease 0.5s both;
+    }
+
+    /* ── PLATAFORMA ── */
+    .plat-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,255,135,0.06);
+      border: 1px solid rgba(0,255,135,0.2);
+      border-radius: 10px;
+      padding: 8px 16px;
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-light);
+      letter-spacing: 1px;
+      animation: fade-in 0.6s ease 0.6s both;
+    }
+    .plat-row span { color: var(--gray); font-weight: 400; }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 40px 20px 28px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .features-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      color: var(--green-light);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .feature-list { display: flex; flex-direction: column; gap: 10px; }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--dark2);
+      border: 1px solid rgba(0,255,135,0.08);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .feature-icon { font-size: 22px; flex-shrink: 0; }
+    .feature-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.3;
+    }
+    .feature-text span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ── PAYMENTS ── */
+    .payments {
+      padding: 0 20px 32px;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .payments-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .payment-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .payment-chip {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── STICKY CTA ── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(6,10,6,1) 55%, rgba(6,10,6,0) 100%);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .sticky-cta .cta-btn {
+      animation: none;
+      pointer-events: all;
+      font-size: 16px;
+      padding: 16px 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 16px 20px 24px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.7;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="particles">
+      <div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div>
+    </div>
+
+    <div class="badge-live">
+      <span class="dot"></span>
+      Atención 24hs · Argentina
+    </div>
+
+    <h1 class="hero-logo">BETAR</h1>
+    <p class="hero-sub">Entretenimiento Online</p>
+
+    <!-- SOCIAL PROOF -->
+    <div class="social-proof">
+      🔥 <span><span id="registros-hoy">71</span> personas se registraron hoy</span>
+    </div>
+
+    <!-- URGENCY BAR -->
+    <div class="urgency-bar">
+      <span class="urgency-label">⏳ Oferta expira en</span>
+      <div class="urgency-timer">
+        <div class="timer-block">
+          <span class="timer-num" id="t-h">00</span>
+          <span class="timer-label">Hs</span>
+        </div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block">
+          <span class="timer-num" id="t-m">00</span>
+          <span class="timer-label">Min</span>
+        </div>
+        <span class="timer-sep">:</span>
+        <div class="timer-block">
+          <span class="timer-num" id="t-s">00</span>
+          <span class="timer-label">Seg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BONO CARD -->
+    <div class="bono-card">
+      <span class="bono-emoji">🍀</span>
+      <div class="bono-label">Beneficio de bienvenida</div>
+      <div class="bono-headline">100% EXTRA</div>
+      <div class="bono-monto">Sin límite de monto</div>
+      <div class="bono-desc">En tu primer depósito · Juegos originales</div>
+    </div>
+
+    <!-- CTA PRINCIPAL -->
+    <a href="#" class="cta-btn" id="cta-hero" onclick="trackContactar()" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      Registrate por WhatsApp
+    </a>
+
+    <p class="cta-sub">✅ Sin costo · Registro en minutos · Bono inmediato</p>
+
+    <div class="plat-row">
+      <span>Plataforma</span> Greenbet
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2 class="features-title">¿Por qué Betar?</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <span class="feature-icon">🎁</span>
+        <div class="feature-text">
+          Beneficio del 100% sin límite de monto
+          <span>Se acredita automático en tu primer depósito</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-text">
+          Registro en menos de 2 minutos
+          <span>Sin papeles, sin espera — 100% por WhatsApp</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎰</span>
+        <div class="feature-text">
+          Slots, Casino en vivo y Deportes
+          <span>Tragamonedas, ruleta, blackjack y más</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">💬</span>
+        <div class="feature-text">
+          Atención 24hs por WhatsApp
+          <span>Soporte inmediato, siempre disponible</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section class="payments">
+    <div class="payments-title">Métodos de pago</div>
+    <div class="payment-logos">
+      <div class="payment-chip">Mastercard</div>
+      <div class="payment-chip">MercadoPago</div>
+      <div class="payment-chip">Rapipago</div>
+      <div class="payment-chip">Pago Fácil</div>
+    </div>
+  </section>
+
+  <footer>
+    Betar · Entretenimiento Online · Argentina<br>
+    +18 · Jugá responsablemente
+  </footer>
+
+  <!-- STICKY CTA -->
+  <div class="sticky-cta">
+    <a href="#" class="cta-btn" id="cta-sticky" onclick="trackContactar()" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      Activá tu bono ahora
+    </a>
+  </div>
+
+  <script>
+    // ── CONFIG ──
+    const WA_NUMBER  = '5493757648183';
+    const WA_MESSAGE = encodeURIComponent('Hola, quiero registrarme en Betar y activar mi beneficio de bienvenida 🍀');
+    const WA_URL     = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+
+    document.querySelectorAll('.cta-btn').forEach(btn => { btn.href = WA_URL; });
+
+    // ── PIXEL ──
+    function trackContactar() {
+      if (typeof fbq !== 'undefined') fbq('trackCustom', 'ClickWhatsApp');
+    }
+
+    let scrollTracked = false;
+    window.addEventListener('scroll', function () {
+      if (!scrollTracked) {
+        const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+        if (pct > 0.5) {
+          scrollTracked = true;
+          if (typeof fbq !== 'undefined') fbq('trackCustom', 'ScrollDepth50');
+        }
+      }
+    }, { passive: true });
+
+    // ── TOUCH FEEDBACK ──
+    document.querySelectorAll('.cta-btn').forEach(btn => {
+      btn.addEventListener('touchstart', () => { btn.style.transform = 'scale(0.97)'; }, { passive: true });
+      btn.addEventListener('touchend',   () => { btn.style.transform = ''; },           { passive: true });
+    });
+
+    // ── COUNTDOWN ──
+    let totalSeconds = 3600 + Math.floor(Math.random() * 7200); // entre 1h y 3h
+    function updateCountdown() {
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+      document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+      document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+      if (totalSeconds > 0) totalSeconds--;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ── SOCIAL PROOF ──
+    let registros = 60 + Math.floor(Math.random() * 20);
+    document.getElementById('registros-hoy').textContent = registros;
+    setInterval(() => {
+      if (Math.random() < 0.35) {
+        registros++;
+        document.getElementById('registros-hoy').textContent = registros;
+      }
+    }, 28000);
+
+    // ── OCULTAR STICKY CUANDO EL HERO CTA ES VISIBLE ──
+    const heroCta   = document.getElementById('cta-hero');
+    const stickyCta = document.querySelector('.sticky-cta');
+    const observer  = new IntersectionObserver(entries => {
+      stickyCta.style.opacity      = entries[0].isIntersecting ? '0' : '1';
+      stickyCta.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'all';
+    }, { threshold: 0.5 });
+    observer.observe(heroCta);
+    stickyCta.style.transition = 'opacity 0.3s ease';
+  </script>
+
+</body>
+</html>
